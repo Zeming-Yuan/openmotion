@@ -343,7 +343,10 @@ export async function renderCloudInstallGuide(options: {
       applied: false,
     });
   }
-  return raw.replaceAll(DEFAULT_CLOUD_ORIGIN, origin);
+  if (origin === DEFAULT_CLOUD_ORIGIN) return raw;
+  return raw
+    .replace(/<!-- hosted-mcp-availability:start -->[\s\S]*?<!-- hosted-mcp-availability:end -->\s*/, '')
+    .replaceAll(DEFAULT_CLOUD_ORIGIN, origin);
 }
 
 export async function resolveOnboardingTemplateSelection(rawTemplates?: string | null): Promise<{
