@@ -125,6 +125,22 @@ describe('Cloud install guide and stateless onboarding endpoints', () => {
     assert.ok(prodGuide.includes(`${DEFAULT_CLOUD_ORIGIN}/mcp`));
   });
 
+  it('documents a hosted MCP 404 fallback while preserving an explicitly selected origin', async () => {
+    const app = createOnboardingRoutes({
+      config: { APP_PUBLIC_ORIGIN: DEFAULT_CLOUD_ORIGIN },
+      runtimeRoot: REPO_ROOT,
+    });
+    const res = await app.request('/install.md');
+    assert.equal(res.status, 200);
+
+    const guide = await res.text();
+    const notice = guide.split('\n\n').find((block) => block.startsWith('> **Hosted MCP availability**'));
+    assert.ok(notice, 'The cloud install guide must explain what to do when the hosted MCP routes return 404');
+    assert.match(notice, /`404 Not Found`/);
+    assert.match(notice, /\]\(https:\/\/motion\.open-design\.ai\/install\.md\)/);
+    assert.match(notice, /explicitly selected origin/i);
+  });
+
   it('serves /api/onboarding/prepare and /api/onboarding/cards.html with matching SHA-256 and < 1 MiB budget', async () => {
     const origin = 'https://staging-motion.example.test';
     const app = createOnboardingRoutes({

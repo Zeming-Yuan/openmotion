@@ -1,5 +1,9 @@
 # 公开变更记录
 
+## 2026-11-30 · Clarify hosted MCP setup when an endpoint returns 404
+
+- The [cloud install guide](../install.md) points public setup users to the live guide to verify the MCP endpoint and OAuth discovery URL, and explains how to report a 404 for a specific deployment.
+
 ## 2026-11-25 · Keep hosted project file reads current
 
 - A second Studio can read the latest saved source through a private, revalidated API response even when the filename has a cacheable asset extension.

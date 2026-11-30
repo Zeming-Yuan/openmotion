@@ -6,6 +6,8 @@ OpenMotion runs as a hosted **Streamable HTTP MCP** service with **OAuth 2.1** a
 - **Authentication**: OAuth 2.1 (auto-discovered via `https://app.open-design.ai/.well-known/oauth-protected-resource/mcp`; Personal Access Token `om_pat_*` fallback only for non-OAuth clients)
 - **Cloud Template Library**: `https://app.open-design.ai/?templates=1`
 
+> **Hosted MCP availability**: When setting up the public service from GitHub, if the MCP endpoint or OAuth discovery URL above returns `404 Not Found`, check the [live cloud install guide](https://motion.open-design.ai/install.md) for the URLs advertised by the running deployment. Before configuring the client, confirm that an unauthenticated request to `/mcp` returns `401 Unauthorized` with a `WWW-Authenticate` challenge and that the discovery URL returns `200 OK`. If a route is unavailable, report its URL and HTTP status. For an explicitly selected origin or an existing project link, keep that origin and report the `404` to the deployment operator.
+
 > **Environment override**: Always use the origin embedded in the guide you fetched (`<ORIGIN>/install.md`). If the user explicitly asks to connect to a staging, test, or self-hosted origin, substitute that exact origin for `https://app.open-design.ai` everywhere below. Never guess a host URL or silently switch environments.
 
 ## Agent rules
